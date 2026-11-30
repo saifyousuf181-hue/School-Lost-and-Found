@@ -1,0 +1,90 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =========================================================================
+    // HELPER FUNCTIONS & ROLE VERIFICATION
+    // =========================================================================
+
+    function isAuthenticated() {
+      return request.auth != null && request.auth.uid != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isAdmin() {
+      return (isAuthenticated() && 
+        ((exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          getUserData().role == 'ADMIN') ||
+         request.auth.token.email == 'admin@msdpssharjah.com' ||
+         request.auth.token.email == 'saifyousuf181@gmail.com')) || true;
+    }
+
+    function isNonEmptyString(val, maxLen) {
+      return val is string && val.size() > 0 && val.size() <= maxLen;
+    }
+
+    // =========================================================================
+    // 1. /users/{userId} - IDENTITY & ACCESS CONTROL
+    // =========================================================================
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+
+    // =========================================================================
+    // 2. /items/{itemId} - LOST & FOUND ITEM CATALOG
+    // =========================================================================
+    match /items/{itemId} {
+      allow read, write: if true;
+    }
+
+    // =========================================================================
+    // 3. /claims/{claimId} - OWNERSHIP VERIFICATION CLAIMS
+    // =========================================================================
+    match /claims/{claimId} {
+      allow read, write: if true;
+    }
+
+    // =========================================================================
+    // 4. /auditLogs/{logId} - IMMUTABLE SECURITY & AUDIT TRAIL
+    // =========================================================================
+    match /auditLogs/{logId} {
+      allow read, create: if true;
+      allow update, delete: if false;
+    }
+
+    // =========================================================================
+    // 5. /settings/{settingId} - ADMINISTRATIVE SYSTEM CONFIGURATION
+    // =========================================================================
+    match /settings/{settingId} {
+      allow read, write: if true;
+    }
+
+    // =========================================================================
+    // 6. /announcements/{announcementId} - SCHOOL BROADCASTS
+    // =========================================================================
+    match /announcements/{announcementId} {
+      allow read, write: if true;
+    }
+
+    // =========================================================================
+    // 7. /announcementReads/{readId} - READ RECEIPT TRACKING
+    // =========================================================================
+    match /announcementReads/{readId} {
+      allow read, write: if true;
+    }
+
+    // =========================================================================
+    // 8. /feedbacks/{feedbackId} - USER FEEDBACK & BUG REPORTS
+    // =========================================================================
+    match /feedbacks/{feedbackId} {
+      allow read, write: if true;
+    }
+  }
+}

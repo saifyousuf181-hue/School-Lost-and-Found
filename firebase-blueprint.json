@@ -1,0 +1,160 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profile",
+      "description": "Registered DPS Sharjah student, teacher, or administrator account",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 256 },
+        "role": { "type": "string", "enum": ["ADMIN", "STUDENT", "TEACHER"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "items": {
+      "title": "Lost and Found Item",
+      "description": "Item record logged at Delhi Private School Sharjah",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 128 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "category": { "type": "string", "maxLength": 64 },
+        "location": { "type": "string", "maxLength": 64 },
+        "date": { "type": "string", "maxLength": 32 },
+        "type": { "type": "string", "enum": ["LOST", "FOUND"] },
+        "status": { "type": "string", "enum": ["AVAILABLE", "PENDING", "CLAIMED", "RETURNED"] },
+        "imageUri": { "type": "string", "maxLength": 2048 },
+        "sketchUri": { "type": "string" },
+        "reportedByUid": { "type": "string", "maxLength": 128 },
+        "reportedByEmail": { "type": "string", "maxLength": 256 },
+        "reportedByRole": { "type": "string", "enum": ["ADMIN", "STUDENT", "TEACHER"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "qrCodeId": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["name", "description", "category", "location", "date", "type", "status", "reportedByUid"]
+    },
+    "claims": {
+      "title": "Item Claim",
+      "description": "Student ownership claim for found item",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string", "maxLength": 128 },
+        "itemName": { "type": "string", "maxLength": 128 },
+        "studentUid": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 128 },
+        "studentEmail": { "type": "string", "maxLength": 256 },
+        "proofDescription": { "type": "string", "maxLength": 2000 },
+        "distinguishingMarks": { "type": "string", "maxLength": 1000 },
+        "itemDetails": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["itemId", "studentUid", "studentName", "proofDescription", "distinguishingMarks", "status"]
+    },
+    "auditLogs": {
+      "title": "Audit Log",
+      "description": "Security and administrative audit event",
+      "type": "object",
+      "properties": {
+        "timestamp": { "type": "string" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "userEmail": { "type": "string", "maxLength": 256 },
+        "role": { "type": "string", "enum": ["ADMIN", "STUDENT", "TEACHER"] },
+        "action": { "type": "string", "maxLength": 64 },
+        "result": { "type": "string", "enum": ["SUCCESS", "FAILURE"] }
+      },
+      "required": ["timestamp", "userId", "action", "result"]
+    },
+    "announcements": {
+      "title": "School Announcement",
+      "description": "DPS Sharjah campus broadcasts and announcements",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 256 },
+        "message": { "type": "string", "maxLength": 5000 },
+        "priority": { "type": "string", "enum": ["NORMAL", "IMPORTANT", "URGENT"] },
+        "audience": { "type": "string", "enum": ["EVERYONE", "STUDENTS", "TEACHERS", "ADMINS"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdByEmail": { "type": "string", "maxLength": 256 },
+        "createdAt": { "type": "string" },
+        "publishedAt": { "type": "string" },
+        "scheduledFor": { "type": "string" },
+        "expiresAt": { "type": "string" },
+        "isPublished": { "type": "boolean" },
+        "isDeleted": { "type": "boolean" },
+        "attachmentUrl": { "type": "string" },
+        "attachmentName": { "type": "string", "maxLength": 256 }
+      },
+      "required": ["title", "message", "priority", "audience", "createdBy", "createdAt", "isPublished", "isDeleted"]
+    },
+    "announcementReads": {
+      "title": "Announcement Read Receipt",
+      "description": "User read status record for an announcement",
+      "type": "object",
+      "properties": {
+        "announcementId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "userEmail": { "type": "string", "maxLength": 256 },
+        "userRole": { "type": "string", "enum": ["ADMIN", "STUDENT", "TEACHER"] },
+        "readAt": { "type": "string" }
+      },
+      "required": ["announcementId", "userId", "readAt"]
+    },
+    "feedbacks": {
+      "title": "User Feedback & Bug Report",
+      "description": "Bug report or feature improvement suggestion submitted to administration",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["BUG", "SUGGESTION", "INQUIRY"] },
+        "title": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 3000 },
+        "priority": { "type": "string", "enum": ["LOW", "NORMAL", "URGENT"] },
+        "userEmail": { "type": "string", "maxLength": 256 },
+        "userUid": { "type": "string", "maxLength": 128 },
+        "userRole": { "type": "string", "enum": ["ADMIN", "STUDENT", "TEACHER"] },
+        "status": { "type": "string", "enum": ["NEW", "IN_REVIEW", "RESOLVED"] },
+        "deviceInfo": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string" },
+        "resolvedAt": { "type": "string" },
+        "adminNotes": { "type": "string", "maxLength": 2000 }
+      },
+      "required": ["type", "title", "category", "description", "priority", "userEmail", "userUid", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/users" },
+      "description": "User profiles and assigned campus roles"
+    },
+    "/items/{itemId}": {
+      "schema": { "$ref": "#/entities/items" },
+      "description": "Catalog of lost and found items"
+    },
+    "/claims/{claimId}": {
+      "schema": { "$ref": "#/entities/claims" },
+      "description": "Ownership verification claims submitted by students"
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/auditLogs" },
+      "description": "Immutable security and audit trail for administrators"
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/announcements" },
+      "description": "Campus announcements published by DPS Sharjah Administration"
+    },
+    "/announcementReads/{readId}": {
+      "schema": { "$ref": "#/entities/announcementReads" },
+      "description": "Persistent read state tracker for school announcements"
+    },
+    "/feedbacks/{feedbackId}": {
+      "schema": { "$ref": "#/entities/feedbacks" },
+      "description": "Bug reports and enhancement suggestions submitted to DPS Sharjah administration"
+    }
+  }
+}
